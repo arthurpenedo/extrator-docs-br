@@ -26,7 +26,7 @@ def _dv_cnpj(base: str) -> str:
         dv = 0 if resto < 2 else 11 - resto
         digitos += str(dv)
         base += str(dv)
-        pesos = [6] + pesos
+        pesos = [6, *pesos]
     return digitos
 
 
