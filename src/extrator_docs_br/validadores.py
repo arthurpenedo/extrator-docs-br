@@ -13,7 +13,9 @@ CODIGOS_UF = {
 }
 
 
-def so_digitos(texto: str) -> str:
+def so_digitos(texto: str | None) -> str:
+    if not isinstance(texto, str):  # None (campo vazio de planilha/JSON) vira "", e o validador devolve False
+        return ""
     return re.sub(r"\D", "", texto)
 
 

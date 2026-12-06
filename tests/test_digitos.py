@@ -28,3 +28,9 @@ def test_fator_vencimento_data_base_e_virada_de_2025():
     assert fator_vencimento(date(1997, 10, 7)) == 0
     assert fator_vencimento(date(2025, 2, 21)) == 9999
     assert fator_vencimento(date(2025, 2, 22)) == 1000
+
+
+def test_validadores_aceitam_none_sem_levantar_erro():
+    assert so_digitos(None) == ""
+    assert cnpj_valido(None) is False
+    assert cpf_valido(None) is False
