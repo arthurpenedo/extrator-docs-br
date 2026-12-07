@@ -1,11 +1,13 @@
 from datetime import date
 
 from extrator_docs_br.validadores import (
+    chave_nfe_valida,
     cnpj_valido,
     completar_cnpj,
     completar_cpf,
     cpf_valido,
     fator_vencimento,
+    linha_digitavel_valida,
     so_digitos,
 )
 
@@ -34,3 +36,5 @@ def test_validadores_aceitam_none_sem_levantar_erro():
     assert so_digitos(None) == ""
     assert cnpj_valido(None) is False
     assert cpf_valido(None) is False
+    assert chave_nfe_valida(None) is False
+    assert linha_digitavel_valida(None) is False

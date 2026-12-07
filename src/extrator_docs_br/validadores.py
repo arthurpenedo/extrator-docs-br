@@ -32,7 +32,7 @@ def _dv_cnpj(base: str) -> str:
     return digitos
 
 
-def cnpj_valido(texto: str) -> bool:
+def cnpj_valido(texto: str | None) -> bool:
     n = so_digitos(texto)
     if len(n) != 14 or len(set(n)) == 1:
         return False
@@ -53,7 +53,7 @@ def _dv_cpf(base: str) -> str:
     return digitos
 
 
-def cpf_valido(texto: str) -> bool:
+def cpf_valido(texto: str | None) -> bool:
     n = so_digitos(texto)
     if len(n) != 11 or len(set(n)) == 1:
         return False
@@ -70,7 +70,7 @@ def _mod11_chave(base43: str) -> str:
     return "0" if resto < 2 else str(11 - resto)
 
 
-def chave_nfe_valida(texto: str) -> bool:
+def chave_nfe_valida(texto: str | None) -> bool:
     n = so_digitos(texto)
     return len(n) == 44 and n[:2] in CODIGOS_UF and n[43] == _mod11_chave(n[:43])
 
@@ -104,7 +104,7 @@ def montar_linha_digitavel(banco: str, moeda: str, fator: int, valor_centavos: i
     return f"{c1}{_mod10(c1)}{c2}{_mod10(c2)}{c3}{_mod10(c3)}{dv_geral}{fv}"
 
 
-def linha_digitavel_valida(texto: str) -> bool:
+def linha_digitavel_valida(texto: str | None) -> bool:
     n = so_digitos(texto)
     if len(n) != 47:
         return False
