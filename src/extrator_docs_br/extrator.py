@@ -152,5 +152,10 @@ def _pix(texto: str, validar: bool) -> dict[str, str]:
 
 
 def extrair(texto: str, tipo: str | None = None, validar: bool = True) -> dict[str, str]:
+    if not isinstance(texto, str):
+        return {}
     tipo = tipo or detectar_tipo(texto)
-    return {"boleto": _boleto, "nfe": _nfe, "pix": _pix}[tipo](texto, validar)
+    extratores = {"boleto": _boleto, "nfe": _nfe, "pix": _pix}
+    if tipo not in extratores:
+        raise ValueError(f"tipo desconhecido: {tipo!r} (use boleto, nfe ou pix)")
+    return extratores[tipo](texto, validar)
