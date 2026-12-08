@@ -131,6 +131,8 @@ def dados_linha_digitavel(texto: str, referencia: date = date(2026, 1, 1)) -> tu
     22/02/2025), então o mesmo fator serve a vários ciclos: escolhe-se a data mais próxima de `referencia`.
     """
     n = so_digitos(texto)
+    if len(n) != 47:
+        raise ValueError(f"linha digitável precisa ter 47 dígitos, veio {len(n)}")
     fator = int(n[33:37])
     centavos = int(n[37:47])
     valor = f"{centavos // 100}.{centavos % 100:02d}"
