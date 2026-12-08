@@ -39,7 +39,14 @@ def cnpj_valido(texto: str | None) -> bool:
     return n[12:] == _dv_cnpj(n[:12])
 
 
+def _exigir_base(base: str, tamanho: int, nome: str) -> str:
+    if not (isinstance(base, str) and len(base) == tamanho and base.isascii() and base.isdigit()):
+        raise ValueError(f"{nome}: a base precisa ter exatamente {tamanho} dígitos, veio {base!r}")
+    return base
+
+
 def completar_cnpj(base12: str) -> str:
+    _exigir_base(base12, 12, "cnpj")
     return base12 + _dv_cnpj(base12)
 
 
@@ -61,6 +68,7 @@ def cpf_valido(texto: str | None) -> bool:
 
 
 def completar_cpf(base9: str) -> str:
+    _exigir_base(base9, 9, "cpf")
     return base9 + _dv_cpf(base9)
 
 
@@ -76,6 +84,7 @@ def chave_nfe_valida(texto: str | None) -> bool:
 
 
 def completar_chave_nfe(base43: str) -> str:
+    _exigir_base(base43, 43, "chave da NF-e")
     return base43 + _mod11_chave(base43)
 
 
