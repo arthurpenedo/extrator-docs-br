@@ -5,6 +5,7 @@ import json
 import sys
 from pathlib import Path
 
+from . import __version__
 from .avaliacao import avaliar, tabela_markdown
 from .extrator import extrair
 from .gerador import gerar_corpus
@@ -19,6 +20,7 @@ def _decodificar(bruto: bytes) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="extrator-docs-br")
+    p.add_argument("--version", action="version", version=f"extrator-docs-br {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     e = sub.add_parser("extrair", help="extrai campos de um arquivo de texto (ou '-' para stdin)")
