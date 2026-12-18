@@ -29,7 +29,7 @@ Toda a diferença está no CNPJ do beneficiário do boleto (48,5% → 100%).
 ## Como rodar
 ```
 pip install -e ".[dev]"
-pytest -q                                   # 58 testes
+pytest -q                                   # 59 testes
 extrator-docs-br gerar exemplos             # grava documentos sintéticos + gabarito
 extrator-docs-br extrair exemplos/boleto-00.txt
 extrator-docs-br benchmark --saida BENCHMARK.md
